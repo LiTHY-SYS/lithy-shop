@@ -78,6 +78,8 @@ h1,h2{background-image:linear-gradient(90deg,#2f7fa8,#c2557d,#9a7426,#2f7fa8)}
 #lg *{box-sizing:border-box;max-width:100%}#lg h2{font-size:22px}#lg input{width:100%;min-width:0}.cf{display:grid;gap:8px}.cf textarea,.cf select,#mz{width:100%;padding:10px;border-radius:12px;font:inherit}
 main [data-g=shop],main [data-g=mem]{font-size:24px;font-weight:800;padding:30px 8px;border-radius:26px;margin-bottom:14px;box-shadow:0 8px 20px #7aa6c240}main [data-g=mem]::before{content:"🧠 "}main [data-g]::before{font-size:34px}
 .mem .deck{grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((100vh - 260px)/4);grid-auto-rows:calc((100dvh - 250px)/4);max-width:360px;margin:auto}.mem .cd{aspect-ratio:auto;min-height:0}#area{scroll-margin-top:76px}
+#lang{position:fixed;left:8px;top:8px;z-index:12;border:2px solid #ffd54a;border-radius:20px;padding:4px 14px;background:#fff;font:800 14px inherit;color:#2f7fa8}
+.rail .call i{display:grid;place-items:center;width:44px;height:44px;margin:auto;border-radius:14px 14px 14px 4px;background:linear-gradient(140deg,#4ee67a,#129c4b);box-shadow:0 4px 12px #129c4b66}.call svg{width:32px}.call .hs{transform-origin:24px 24px;animation:ring 2.2s infinite}@keyframes ring{0%,60%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(16deg)}10%,20%,30%{transform:rotate(-16deg)}}
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.it{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #7aa6c226}.it img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block}.it figcaption{padding:6px 8px;font-size:13px;display:grid;text-align:center}.set{padding:10px}.tot{display:block;padding-top:8px}
 #park{position:relative;margin:24px 0 90px;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px #4a8f4a55}#park img{width:100%;display:block}
 #park .cart{position:absolute;right:8px;top:8px;border:0;border-radius:30px;padding:8px 12px;background:#fff;font:800 13px inherit;color:#c2185b}
@@ -107,7 +109,7 @@ const PAGES={
 "أطفال":()=>`<h2>خروج الأطفال</h2><p>موديلات رمضان قريباً، ومعاها هدايا للأولاد والبنات 🎁</p>`,
 "حريمي":()=>`<h2>الحريمي</h2><p>صور الموديلات قريباً.</p>`,
 "خصومات":()=>`<h2>خصم أول طلب</h2><p>25% هدية ترحيب لما تسجّل أونلاين.</p><h2>عروض أصحابنا · قريباً</h2><p>مع شراء طقم حريمي كامل: خصم من 10% لـ25% في محلات الطرح والجزم والشنط المشاركة.</p><h2>رمضان · قريباً</h2><p>هدايا وألعاب للأولاد والبنات، وإكسسوارات للحريم، وعروض محلات الطرح والجزم والشنط.</p>`};
-function show(k){[...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));m.innerHTML=`<section>${PAGES[k]()}</section>`}
+function show(k){[...nav.children].forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k||b.textContent)===k));m.innerHTML=`<section>${PAGES[k]()}</section>`}
 // الألعاب
 const WEEK=(()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+1)%7);return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`})();
 PAGES["ألعاب"]=()=>`<h2>العب واكسب خصم</h2><p>أسبوعنا من السبت للجمعة. الأول في كل لعبة ياخد خصم 25% على لبس الخروج. سكورك بيتسجل لوحده بعد ما تسجّل.</p>
@@ -344,5 +346,172 @@ m.addEventListener('click',async e=>{const t=e.target;if(t.id!=='csend')return;i
  const d=await api({action:'complain',token:me().token,type:q('#ct'),message:(q('#cn')?'الاسم: '+q('#cn')+' | ':'')+q('#cm')});t.disabled=false;r.textContent=d.ok?'وصلتنا رسالتك، شكراً ليك ✓':d.error;if(d.ok)m.querySelector('#cm').value=''});
 m.addEventListener('click',e=>{if(e.target.closest('[data-g]'))setTimeout(()=>m.querySelector('#area')?.scrollIntoView({behavior:'smooth',block:'start'}),60)});
 show('حريمي');order();
+// التواصل
+const WA='https://wa.me/201012230109';
+{const c=[...document.querySelectorAll('.rail button')][1];if(c){c.className='call';c.setAttribute('aria-label','تواصل واتساب');c.innerHTML='<i><svg viewBox="0 0 48 48"><path d="M24 5a19 19 0 0 1 0 38c-4 0-7-1-9-2l-9 3 3-9a19 19 0 0 1 15-30Z" fill="none" stroke="#fff" stroke-width="3"/><path class="hs" d="M18 15c2-1 3 0 5 5l-2 3c2 4 4 6 8 8l3-3c5 2 6 3 5 5-1 3-4 4-6 4-8-1-16-9-17-17 0-2 1-4 4-5Z" fill="#fff"/></svg></i>تواصل';c.onclick=e=>{e.stopPropagation();window.open(WA,'_blank')}}}
+const cOld=PAGES["تواصل معنا"];PAGES["تواصل معنا"]=()=>cOld().replace(/<button class="btn soon" disabled>🟢[^<]*<\/button>/,`<a class="btn" target="_blank" rel="noopener" href="${WA}">🟢 شات واتساب</a>`);
+// اللغة
+const EN=store('lithyLang')==='en';
+const lb=document.createElement('button');lb.id='lang';lb.textContent=EN?'ع':'EN';lb.onclick=e=>{e.stopPropagation();store('lithyLang',EN?'ar':'en');location.reload()};document.body.append(lb);
+const D=Object.fromEntries(`سنتر حمادة الليثي · منذ ١٩٧٩=Hamada El-Leithy Center · Since 1979
+⭐ الأفضل في المحل=⭐ Best in store
+الأفضل في المحل=Best in store
+حريمي=Women
+الحريمي=Women
+أطفال=Kids
+الأطفال=Kids
+مدارس=Schools
+خصومات=Offers
+ألعاب=Games
+تواصل معنا=Contact
+تابعنا=Follow
+شكاوى وبلاغات=Feedback
+شكاوى=Feedback
+تواصل=Chat
+هدايا=Gifts
+👚 كاجول=👚 Casual
+🧕 عبايات=🧕 Abayas
+👗 دريسات=👗 Dresses
+ضيف طقم كامل=Add full set
+طلبك=Your order
+ابعت الطلب=Send order
+اختار المركز=Choose your town
+المنيا=Minya
+العدوة=El Edwa
+مغاغة=Maghagha
+بني مزار=Beni Mazar
+مطاي=Matai
+سمالوط=Samalut
+أبو قرقاص=Abu Qurqas
+ملوي=Mallawi
+دير مواس=Deir Mawas
+صور وأسعار القسم ده قريباً ✨=Photos and prices coming soon ✨
+الدفع كامل مقدماً:=Full payment in advance:
+فودافون كاش=Vodafone Cash
+· إنستاباي=· InstaPay
+التوصيل 40 ج لمحطة القطر في مراكز المنيا، خلال 7 أيام كحد أقصى.=Delivery 40 EGP to the train station across Minya, within 7 days.
+🎁 سجّل=🎁 Sign up
+🎁 سجّل وخد هديتك=🎁 Sign up and get your gift
+سجّلني=Register me
+رقمك مش بيظهر لحد، وبنستخدمه للتواصل بالعروض.=Your number is never shown; we use it to send offers.
+بعدين=Later
+تمام=OK
+اسمك في المنافسة=Your player name
+رقم الموبايل=Mobile number
+كود هدية الترحيب 25%:=Your 25% welcome code:
+زي المدارس=School uniforms
+🏫 باسم المدرسة=🏫 By school
+🎨 باللون=🎨 By colour
+🛡️ ضمان سنة ضد عيوب الاستعمال فقط على منتجات LiTHY الأصلية القطن 100%.=🛡️ One-year warranty against usage defects on original LiTHY 100% cotton items.
+خصم 10% على الطقم المدرسي الكامل.=10% off a full school set.
+الأكثر رواجاً:=Most popular:
+بنطلون كحلي=Navy trousers
+بنطلون رمادي=Grey trousers
+نوع القطعة=Item type
+تيشيرت نص كم=Short-sleeve tee
+تيشيرت بكم=Long-sleeve tee
+بنطلون واسع (بدون أساور)=Wide trousers
+شروال (بأساور)=Joggers
+سويت تيشيرت=Sweatshirt
+جاكت مبطن=Padded jacket
+لبني=Baby blue
+روز=Rose
+كشمير=Cashmere
+أصفر=Yellow
+أحمر=Red
+موف=Mauve
+لافندر=Lavender
+جنزاري=Teal
+تركواز=Turquoise
+رمادي=Grey
+فوشيا=Fuchsia
+أبيض=White
+كحلي=Navy
+بني=Brown
+بيج=Beige
+زيتي=Olive
+أسود=Black
+نبيتي=Burgundy
+أزرق=Blue
+جهّز الطلب=Prepare order
+ابعت الطلب للمحل=Send to the store
+👦 ولد=👦 Boys
+👧 بنت=👧 Girls
+👖 بناطيل=👖 Trousers
+👖 بناطيل · 👗 جيبات=👖 Trousers · 👗 Skirts
+دور الأطفال 🧸=Kids floor 🧸
+فساتين بناتي=Girls' dresses
+المقاسات والسعر: اسألنا=Sizes and price: ask us
+جينز بناتي=Girls' jeans
+أطقم بناتي=Girls' sets
+جينز ولادي=Boys' jeans
+أطقم ولادي شيك=Smart boys' sets
+تيشيرتات ولادي=Boys' tees
+صور الموديلات قريباً. ومع رمضان هدايا للأولاد والبنات 🎁=Model photos soon. Ramadan gifts for boys and girls 🎁
+هدية الترحيب 🎁=Welcome gift 🎁
+25% هدية ترحيب لما تسجّل أونلاين.=25% welcome gift when you sign up online.
+رمضان · قريباً=Ramadan · soon
+هدايا وألعاب للأولاد والبنات، وإكسسوارات للحريم، وعروض محلات الطرح والجزم والشنط.=Gifts and toys for kids, accessories for women, plus partner offers on scarves, shoes and bags.
+عروض أصحابنا 🤝=Partner offers 🤝
+حداد=Haddad
+طرح ولبس محجبات=Scarves and modest wear
+خصم من 17% لـ30%=17% to 30% off
+الهضبة=El Hadaba
+أحذية وشنط=Shoes and bags
+العب واكسب خصم=Play and win a discount
+أسبوعنا من السبت للجمعة. الأول في كل لعبة ياخد خصم 25% على لبس الخروج.=Our week runs Saturday to Friday. The top player in each game gets 25% off outing wear.
+سكورك بيتسجل لوحده بعد ما تسجّل.=Your score saves automatically once you sign up.
+🛍️ البيّاع الشاطر=🛍️ Smart Seller
+لعبة الذاكرة=Memory game
+🏆 ترتيب المتصنفين على بني مزار=🏆 Beni Mazar leaderboard
+بنحمّل…=Loading…
+لسه مفيش نتايج الأسبوع ده. ابدأ إنت!=No results this week yet. Be the first!
+الاسم=Name
+المجموع=Total
+أول 3 محاولات في كل لعبة بس اللي بتتحسب · من السبت للجمعة=Only your first 3 tries per game count · Saturday to Friday
+عايز=I want
+دوّر على القطعتين الشبه بعض=Find the matching pairs
+كلّمنا 💬=Talk to us 💬
+🟢 شات واتساب=🟢 WhatsApp chat
+✈️ شات تليجرام · قريباً=✈️ Telegram chat · soon
+تابعنا ✨=Follow us ✨
+📢 قناة واتساب · قريباً=📢 WhatsApp channel · soon
+✈️ تليجرام · قريباً=✈️ Telegram · soon
+📸 إنستجرام · قريباً=📸 Instagram · soon
+👍 فيسبوك · قريباً=👍 Facebook · soon
+🎵 تيك توك · قريباً=🎵 TikTok · soon
+رأيك يهمنا 📝=Your opinion matters 📝
+النوع=Type
+شكوى=Complaint
+بلاغ=Report
+اقتراح=Suggestion
+اسمك=Your name
+التفاصيل=Details
+ابعت=Send
+وصلتنا رسالتك، شكراً ليك ✓=We got your message, thank you ✓
+كل الأنواع=All types
+كل الألوان=All colours
+أي سعر=Any price
+جاكت=Jacket
+بنطلون=Trousers
+تيشيرت=T-shirt
+كوت=Coat
+🎡 عجلة الهدايا والخصومات=🎡 Gifts & discounts wheel
+لفّ العجلة=Spin the wheel
+لفّيت الأسبوع ده ✓=Spun this week ✓
+مرة في الأسبوع · الخصم على لبس الخروج=Once a week · discount applies to outing wear
+🚗 عربية أولادي=🚗 Toy car
+🎀 توكة بناتي=🎀 Hair clip
+كود الخصم:=Discount code:
+الطقم:=Set:
+🛡️ ضمان سنة ضد عيوب الاستعمال فقط على منتجات LiTHY الأصلية القطن 100%. خصم 10% على الطقم المدرسي الكامل.=🛡️ One-year warranty against usage defects on original LiTHY 100% cotton items. 10% off a full school set.
+أسبوعنا من السبت للجمعة. الأول في كل لعبة ياخد خصم 25% على لبس الخروج. سكورك بيتسجل لوحده بعد ما تسجّل.=Our week runs Saturday to Friday. The top player in each game gets 25% off outing wear. Your score saves automatically once you sign up.`.split('\n').map(l=>{const i=l.indexOf('=');return[l.slice(0,i),l.slice(i+1)]}));
+const R=[[/^مقاس (\S+) · السعر قريباً$/,'Size $1 · price soon'],[/خصم الطقم الكامل 17%/,'Full set 17% off'],[/خصم 17% على الطقم/,'17% off the set'],[/^الإجمالي:/,'Subtotal:'],[/^المطلوب:/,'To pay:'],[/توصيل$/,'delivery'],[/^مبروك! خصم (\S+) 🎉/,'Congrats! $1 off 🎉'],[/^أهلاً /,'Hi '],[/ ج(?![\u0621-\u064a])/g,' EGP']];
+function tr(t){const k=t.trim();if(!k)return t;if(D[k])return t.replace(k,D[k]);if(k.includes(' · ')&&k.split(' · ').every(x=>D[x]))return t.replace(k,k.split(' · ').map(x=>D[x]).join(' · '));let o=k;R.forEach(([a,b])=>o=o.replace(a,b));return o===k?t:t.replace(k,o)}
+function walk(){document.querySelectorAll('option:not([value])').forEach(o=>o.value=o.textContent);nav.querySelectorAll('button:not([data-k])').forEach(b=>b.dataset.k=b.textContent);
+ const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,#lang'))continue;const v=tr(n.textContent);if(v!==n.textContent)n.textContent=v}
+ document.querySelectorAll('[placeholder]').forEach(e=>{const v=tr(e.placeholder);if(v!==e.placeholder)e.placeholder=v})}
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';const mo=new MutationObserver(()=>{mo.disconnect();walk();watch()}),watch=()=>mo.observe(document.body,{childList:true,subtree:true,characterData:true});walk();watch()}
+
 }</script>
 </body></html>
