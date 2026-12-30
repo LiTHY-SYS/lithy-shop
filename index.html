@@ -76,6 +76,8 @@ h1,h2{background-image:linear-gradient(90deg,#2f7fa8,#c2557d,#9a7426,#2f7fa8)}
 .fy{display:block;margin:0 auto 10px;border:0;border-radius:30px;padding:8px 18px;background:linear-gradient(90deg,#ffe08a,#f7c6d6);font:800 14px inherit}[hidden]{display:none!important}.qt{display:flex;justify-content:center;align-items:center;gap:14px;padding:6px}.qt button{width:34px;height:34px;border-radius:50%;border:1px solid #cfe3ef;background:#fff;font-size:20px}
 #cart{margin-top:12px;text-align:center}#cart:empty{display:none}.soon{background:#fff;border-radius:16px;padding:24px;text-align:center}.flt{display:flex;gap:6px;margin-bottom:10px}.flt select{flex:1;min-width:0}.tip{font-size:12px;text-align:center}.of{color:#c0392b}.deal{display:grid;gap:4px;background:linear-gradient(135deg,#ff6b6b,#ff9f43);color:#fff;border-radius:18px;padding:16px;margin-bottom:10px;text-align:center}.deal b{font-size:22px}.deal em{font-style:normal;font-weight:800}
 #lg *{box-sizing:border-box;max-width:100%}#lg h2{font-size:22px}#lg input{width:100%;min-width:0}.cf{display:grid;gap:8px}.cf textarea,.cf select,#mz{width:100%;padding:10px;border-radius:12px;font:inherit}
+main [data-g=shop],main [data-g=mem]{font-size:24px;font-weight:800;padding:30px 8px;border-radius:26px;margin-bottom:14px;box-shadow:0 8px 20px #7aa6c240}main [data-g=mem]::before{content:"🧠 "}main [data-g]::before{font-size:34px}
+.mem .deck{grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((100vh - 260px)/4);grid-auto-rows:calc((100dvh - 250px)/4);max-width:360px;margin:auto}.mem .cd{aspect-ratio:auto;min-height:0}#area{scroll-margin-top:76px}
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.it{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #7aa6c226}.it img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block}.it figcaption{padding:6px 8px;font-size:13px;display:grid;text-align:center}.set{padding:10px}.tot{display:block;padding-top:8px}
 #park{position:relative;margin:24px 0 90px;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px #4a8f4a55}#park img{width:100%;display:block}
 #park .cart{position:absolute;right:8px;top:8px;border:0;border-radius:30px;padding:8px 12px;background:#fff;font:800 13px inherit;color:#c2185b}
@@ -104,7 +106,7 @@ const PAGES={
 <p>التوفر والسعر بنأكدهم معاك قبل الدفع.</p>`,
 "أطفال":()=>`<h2>خروج الأطفال</h2><p>موديلات رمضان قريباً، ومعاها هدايا للأولاد والبنات 🎁</p>`,
 "حريمي":()=>`<h2>الحريمي</h2><p>صور الموديلات قريباً.</p>`,
-"خصومات":()=>`<h2>خصم أول طلب</h2><p>25% هدية ترحيب لما تسجّل أونلاين، أو أول زيارة لمتابعينا.</p><h2>عروض أصحابنا · قريباً</h2><p>مع شراء طقم حريمي كامل: خصم من 10% لـ25% في محلات الطرح والجزم والشنط المشاركة.</p><h2>رمضان · قريباً</h2><p>هدايا وألعاب للأولاد والبنات، وإكسسوارات للحريم، وعروض محلات الطرح والجزم والشنط.</p>`};
+"خصومات":()=>`<h2>خصم أول طلب</h2><p>25% هدية ترحيب لما تسجّل أونلاين.</p><h2>عروض أصحابنا · قريباً</h2><p>مع شراء طقم حريمي كامل: خصم من 10% لـ25% في محلات الطرح والجزم والشنط المشاركة.</p><h2>رمضان · قريباً</h2><p>هدايا وألعاب للأولاد والبنات، وإكسسوارات للحريم، وعروض محلات الطرح والجزم والشنط.</p>`};
 function show(k){[...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));m.innerHTML=`<section>${PAGES[k]()}</section>`}
 // الألعاب
 const WEEK=(()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+1)%7);return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`})();
@@ -152,8 +154,8 @@ const LINKS={"قناة واتساب":["📢",""],"تليجرام":["✈️",""],
 const link=(i,n,u)=>u?`<a class="btn" href="${u}" target="_blank" rel="noopener">${i} ${n}</a>`:`<button class="btn soon" disabled>${i} ${n} · قريباً</button>`;
 PAGES["تواصل معنا"]=()=>`<h2>كلّمنا 💬</h2>${link('🟢','شات واتساب',WHATSAPP&&'https://wa.me/'+WHATSAPP)}${link('✈️','شات تليجرام',TELEGRAM)}`;
 PAGES["تابعنا"]=()=>`<h2>تابعنا ✨</h2>${Object.entries(LINKS).map(([n,[i,u]])=>link(i,n,u)).join('')}`;
-PAGES["شكاوى وبلاغات"]=()=>`<h2>رأيك يهمنا 📝</h2><label class="c">النوع<select id="ct"><option>شكوى</option><option>بلاغ</option><option>اقتراح</option></select></label><label class="c">اسمك<input type="text" id="cn"></label><label class="c">التفاصيل<textarea id="cm" rows="5"></textarea></label><button class="btn" id="csend">جهّز الرسالة</button><div id="cres" aria-live="polite"></div>`;
-m.addEventListener('click',e=>{if(e.target.id!=='csend')return;const v=i=>m.querySelector(i).value.trim(),r=m.querySelector('#cres');
+PAGES["شكاوى وبلاغات"]=()=>`<h2>رأيك يهمنا 📝</h2><label class="c">النوع<select id="ct"><option>شكوى</option><option>بلاغ</option><option>اقتراح</option></select></label><label class="c">اسمك<input type="text" id="cn"></label><label class="c">التفاصيل<textarea id="cm" rows="5"></textarea></label><button class="btn" id="csend">ابعت</button><div id="cres" aria-live="polite"></div>`;
+m.addEventListener('click',e=>{return;const v=i=>m.querySelector(i).value.trim(),r=m.querySelector('#cres');
  if(!v('#cm')){r.textContent='اكتب التفاصيل الأول.';return}
  r.innerHTML='<pre></pre>'+(WHATSAPP?'<a class="btn">ابعت على واتساب</a>':'<p>انسخ الرسالة وابعتها لنا.</p>');
  const t=`${v('#ct')} - LiTHY\nالاسم: ${v('#cn')}\n${v('#cm')}`;r.querySelector('pre').textContent=t;if(WHATSAPP)r.querySelector('a').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t)});
@@ -235,11 +237,11 @@ m.addEventListener('click',e=>{const q=x=>m.querySelector(x),md=e.target.closest
  if(k&&q('#pt')){const n=q('#pt').value;q('#kit').innerHTML=`<h2>${n} · ${k.dataset.k}</h2><div class="pc"><label><input type="checkbox" data-n="${n}" checked> <b>${n}</b></label><select aria-label="المقاس">${SIZES.map(z=>`<option value="${z}">مقاس ${z} · ${PRICES[n]?.[z]?PRICES[n][z]+' ج':'السعر قريباً'}</option>`).join('')}</select></div><p id="tot"></p><button class="btn" id="sgo">جهّز الطلب</button><div id="sres"></div>`}
  if(p){q('#pt').value=TP[2];paint();q(`[data-k="${p.dataset.c}"]`).click()}});
 // العجلة
-const W=[["3.5%",6],["5%",8],["7.5%",18],["10%",24],["🎁",8],["15%",14],["17.5%",6],["20%",3.5],["🎁",8],["25%",2.2],["30%",1.3],["40%",.6],["50%",.3],["60%",.1]];
+const W=[["3.5%",6],["5%",8],["🎁",6],["7.5%",18],["10%",24],["🎁",6],["15%",14],["17.5%",6],["20%",3.5],["🎁",6],["25%",2.2],["30%",1.3],["🎁",6],["40%",.6],["50%",.3],["60%",.1]];
 function wheel(box){const N=W.length,A=360/N,C=['#ff4d6d','#ffb020','#22c1a8','#7b5cff','#e91e9b','#2f9bff','#6abf2a'],pt=(a,r)=>[160+r*Math.sin(a*Math.PI/180),160-r*Math.cos(a*Math.PI/180)];
- box.innerHTML=`<div class="wz"><h2 style="color:#ffd54a;-webkit-text-fill-color:#ffd54a">🎡 عجلة الخصم</h2><div class="w"><div class="pin"></div><svg viewBox="0 0 320 320"><circle cx="160" cy="160" r="158" fill="#ffc531"/><g class="r">${W.map(([v],i)=>`<path d="M160 160L${pt(i*A,140)}A140 140 0 0 1 ${pt((i+1)*A,140)}Z" fill="${C[i%7]}" stroke="#fff"/><text transform="rotate(${i*A+A/2} 160 160)" x="160" y="50" text-anchor="middle" font-size="${v=='🎁'?22:14}" font-weight="800" fill="#fff">${v}</text>`).join('')}</g>${[...Array(20)].map((_,i)=>`<circle class="bl" cx="${pt(i*18,149)[0]}" cy="${pt(i*18,149)[1]}" r="5" style="animation-delay:${i%2*.8}s"/>`).join('')}<circle cx="160" cy="160" r="30" fill="#fff" stroke="#ffc531" stroke-width="7"/></svg></div><button class="btn">لفّ العجلة</button><div class="o" aria-live="polite"></div><small>مرة في الأسبوع · على لبس الخروج</small></div>`;
+ box.innerHTML=`<div class="wz"><h2 style="color:#ffd54a;-webkit-text-fill-color:#ffd54a">🎡 عجلة الهدايا والخصومات</h2><div class="w"><div class="pin"></div><svg viewBox="0 0 320 320"><circle cx="160" cy="160" r="158" fill="#ffc531"/><g class="r">${W.map(([v],i)=>`<path d="M160 160L${pt(i*A,140)}A140 140 0 0 1 ${pt((i+1)*A,140)}Z" fill="${C[i%7]}" stroke="#fff"/><text transform="rotate(${i*A+A/2} 160 160)" x="160" y="50" text-anchor="middle" font-size="${v=='🎁'?22:14}" font-weight="800" fill="#fff">${v}</text>`).join('')}</g>${[...Array(20)].map((_,i)=>`<circle class="bl" cx="${pt(i*18,149)[0]}" cy="${pt(i*18,149)[1]}" r="5" style="animation-delay:${i%2*.8}s"/>`).join('')}<circle cx="160" cy="160" r="30" fill="#fff" stroke="#ffc531" stroke-width="7"/></svg></div><button class="btn">لفّ العجلة</button><div class="o" aria-live="polite"></div><small>مرة في الأسبوع · الخصم على لبس الخروج</small></div>`;
  const go=box.querySelector('.btn'),out=box.querySelector('.o'),r=box.querySelector('.r'),key='lithyW3'+WEEK+((me()||{}).token||'');
- const done=(v,code)=>{v=v=='هدية'?'🎁':v;go.disabled=true;go.textContent='لفّيت الأسبوع ده ✓';const tag=`<p>كود الخصم: <b dir="ltr">${code}</b></p>`;out.innerHTML=(v=='🎁'?`<h3>كسبت هدية! اختار:</h3><button class="btn">🚗 عربية صغيرة</button><button class="btn">🎀 توكة بناتي</button>`:`<h3>مبروك! خصم ${v} 🎉</h3>`)+tag;out.querySelectorAll('button').forEach(b=>b.onclick=()=>out.innerHTML=`<h3>هديتك: ${b.textContent}</h3>`+tag)};
+ const done=(v,code)=>{const gift=String(v).startsWith('هدية')?v.split(' - ')[1]||'لعبة':'';go.disabled=true;go.textContent='لفّيت الأسبوع ده ✓';const tag=`<p>كود الخصم: <b dir="ltr">${code}</b></p>`;out.innerHTML=(gift==='لعبة'?`<h3>كسبت لعبة! 🎁 اختار:</h3><button class="btn">🚗 عربية أولادي</button><button class="btn">🎀 توكة بناتي</button>`:gift?`<h3>كسبت ${gift.startsWith('آيس')?'🍦':'☕'} ${gift}!</h3>`:`<h3>مبروك! خصم ${v} 🎉</h3>`)+tag;out.querySelectorAll('button').forEach(b=>b.onclick=()=>out.innerHTML=`<h3>هديتك: ${b.textContent}</h3>`+tag)};
  const saved=store(key);if(saved)return done(...saved.split('|'));
  go.onclick=async()=>{if(!me())return login();go.disabled=true;go.textContent='لحظة…';const d=await api({action:'spin',token:me().token});
   if(!d.ok){go.disabled=false;go.textContent='لفّ العجلة';out.textContent=d.error;return}
@@ -287,7 +289,7 @@ function login(){if(document.querySelector('#lg'))return;const d=document.create
 who.onclick=e=>{e.stopPropagation();login()};
 async function board(box){box.innerHTML='<h2>🏆 ترتيب المتصنفين على بني مزار</h2><p>بنحمّل…</p>';const d=await api({action:'board'});
  box.querySelector('p').outerHTML=!d.ok?`<p>${esc(d.error)}</p>`:!d.board.length?'<p>لسه مفيش نتايج الأسبوع ده. ابدأ إنت!</p>':`<table><tr><th>#</th><th>الاسم</th><th>🛍️</th><th>🧠</th><th>المجموع</th></tr>${d.board.slice(0,30).map((r,i)=>`<tr class="r${i}"><td>${['👑','🥈','🥉'][i]||i+1}</td><td>${esc(r.name)}</td><td>${+r.shop}</td><td>${+r.mem}</td><td><b>${+r.total}</b></td></tr>`).join('')}</table><small>أول 3 محاولات في كل لعبة بس اللي بتتحسب · من السبت للجمعة</small>`}
-const addBoard=()=>{const z=m.querySelector('#wz');if(z&&!m.querySelector('#bd')){const x=document.createElement('div');x.id='bd';m.append(x);board(x)}};
+const addBoard=()=>{const z=m.querySelector('[data-g=mem]');if(z&&!m.querySelector('#bd')){const x=document.createElement('div');x.id='bd';m.append(x);board(x)}};
 new MutationObserver(addBoard).observe(m,{childList:true});
 const oldEnd=end;end=async(b,n,v)=>{oldEnd(b,n,v);const note=document.createElement('p');note.className='hud';b.append(note);
  if(!me()){note.textContent='سجّل علشان سكورك يدخل الترتيب';return login()}
@@ -326,12 +328,21 @@ m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  if('fy' in d){const f=m.querySelector('#fys');f.hidden=!f.hidden;if(!f.hidden&&g)g.from(f.children,{y:40,opacity:0,stagger:.15,duration:.6,ease:'power3.out'})}
  if(d.kid)m.querySelector('#kd').innerHTML=`<h3>${d.kid==='b'?'قسم الولاد 👖':'قسم البنات 👖👗'}</h3>${soon}`});
 // شكاوى وطلبات المدارس
-const cmpOld=PAGES["شكاوى وبلاغات"];PAGES["شكاوى وبلاغات"]=()=>`<h2>شكوى أو اقتراح</h2><div class="set cf"><select id="ctp"><option>شكوى</option><option>اقتراح</option></select><textarea id="cms" rows="4" maxlength="800" placeholder="اكتب رسالتك"></textarea><button class="btn" id="csd">ابعت</button><p id="cm" aria-live="polite"></p></div>${cmpOld?cmpOld():''}`;
 m.addEventListener('click',async e=>{const t=e.target;
  if(t.id==='csd'){if(!me())return login();t.disabled=true;const d=await api({action:'complain',token:me().token,type:m.querySelector('#ctp').value,message:m.querySelector('#cms').value});t.disabled=false;m.querySelector('#cm').textContent=d.ok?'وصلتنا رسالتك، شكراً ليك ✓':d.error;if(d.ok)m.querySelector('#cms').value=''}
  if(t.id==='sgo'){const res=m.querySelector('#sres');if(!res)return;const items=[...m.querySelectorAll('#kit .pc')].filter(r=>r.querySelector('input').checked).map(r=>r.querySelector('input').dataset.n+' - '+r.querySelector('select').value);
   const text=(m.querySelector('#kit h2')?.textContent||'')+': '+items.join('، ');setTimeout(()=>{const x=document.createElement('button');x.className='btn';x.textContent='ابعت الطلب للمحل';res.append(x);
   x.onclick=async()=>{if(!me())return login();x.disabled=true;const d=await api({action:'school',token:me().token,details:text});if(!d.ok){x.disabled=false;x.textContent=d.error+' · جرب تاني';return}x.textContent='وصلنا طلبك ✓ رقم '+d.code}},50)}});
+// ترتيب الأقسام وفصل العجلة
+const WN='عجلة الهدايا والخصومات';PAGES[WN]=()=>'<div id="wz"></div>';
+const gm=PAGES["ألعاب"];PAGES["ألعاب"]=()=>gm().replace('<div id="wz"></div>','');
+fab.innerHTML='هدايا<i></i>';fab.onclick=e=>{e.stopPropagation();show(WN);scrollTo({top:0,behavior:'smooth'})};
+const nb=t=>[...nav.children].find(x=>x.textContent===t);{const h=nb('حريمي'),k=nb('أطفال'),sc=nb('مدارس');if(h&&k&&sc){nav.insertBefore(h,sc);nav.insertBefore(k,sc);h.after(k);k.after(sc)}}
+// رأيك يهمنا على السيرفر
+m.addEventListener('click',async e=>{const t=e.target;if(t.id!=='csend')return;if(!me())return login();const q=i=>m.querySelector(i).value.trim(),r=m.querySelector('#cres');
+ if(!q('#cm')){r.textContent='اكتب التفاصيل الأول.';return}t.disabled=true;r.textContent='بنبعت…';
+ const d=await api({action:'complain',token:me().token,type:q('#ct'),message:(q('#cn')?'الاسم: '+q('#cn')+' | ':'')+q('#cm')});t.disabled=false;r.textContent=d.ok?'وصلتنا رسالتك، شكراً ليك ✓':d.error;if(d.ok)m.querySelector('#cm').value=''});
+m.addEventListener('click',e=>{if(e.target.closest('[data-g]'))setTimeout(()=>m.querySelector('#area')?.scrollIntoView({behavior:'smooth',block:'start'}),60)});
 show('حريمي');order();
 }</script>
 </body></html>
